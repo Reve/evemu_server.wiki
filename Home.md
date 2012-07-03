@@ -1,0 +1,1 @@
+Welcome to the evemu_server wiki!
