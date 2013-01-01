@@ -16,4 +16,5 @@ cmake ../evemu_server
 make
 ```
 
-If you use x86 architecture, use ```https://launchpad.net/ubuntu/+source/cmake/2.8.8-2ubuntu1/+build/3441445/+files/cmake-dbg_2.8.8-2ubuntu1_i386.deb``` to download cmake binaries instead of amd64 one
+If you use x86 architecture, use ```wget https://launchpad.net/ubuntu/+source/cmake/2.8.8-2ubuntu1/+build/3441445/+files/cmake_2.8.8-2ubuntu1_i386.deb``` instead of the first line
+
