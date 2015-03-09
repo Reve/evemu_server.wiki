@@ -1,37 +1,14 @@
-'''The EVEmu project is a developing EVE Online server suite and as yet does not support most features offered in the game.'''
+###The EVEmu project is a developing EVE Online server suite and as yet does not support most features offered in the game.
 
 
-'''EVEmu Crucible is compatible with EVE Crucible Client v1.6.5 build 360229.'''
+####EVEmu Crucible is compatible with EVE Crucible Client v1.6.5 build 360229.
 
-= DISCLAIMER =
-EVEmu is an educational project. This means, our primary interest is to learn and teach us and our users more about C++ project development in a large scale. Our software is not intended for running public servers, and we do not support that. We are not responsible for what others do with the source code downloaded from this project. [[:New Users Guide|For users who are new]] to build servers and would like some background information on what they are doing for learning please go [[:New Users Guide|here]]'''.
+## DISCLAIMER
+EVEmu is an educational project. This means, our primary interest is to learn and teach us and our users more about C++ project development in a large scale. Our software is not intended for running public servers, and we do not support that. We are not responsible for what others do with the source code downloaded from this project.
 
-There is a video guide [http://www.youtube.com/watch?feature=player_embedded&v=6-1WyPIbptw here]. Evemu did NOT make this guide and it is different to the instructions listed below.
+There is a video guide [here](http://www.youtube.com/watch?feature=player_embedded&v=6-1WyPIbptw). Evemu did NOT make this guide and it is different to the instructions listed below.
 
-If you are having [[:Server Setup Issues|Server Setup Issues]] look here.
-
-= Quick Navigation =
-This is a large page with lots of detail for building and setting up the server, building the server's database, and developer-only related information.  Use this Quick Navigation panel to get where you want to go.
-
-{| class="wikitable" border="1"
-! Client and Tools !! Build Server !! Database !! Server Setup !! Developers !! FAQ
-|-
-| [[#STEP 1 - Getting the Client|STEP 1 Client]] || [[#STEP 3.1 - Getting the source code|STEP 3.1 Get Src]] || [[#STEP 3.4 - Database Installation and Setup|STEP 3.4 DB]] || [[#STEP 3.5 - Server Configuration|STEP 3.5 Config]] || [[#Crucible Development|DEV]] || [[#Crucible Known Issues|ISSUES]]
-|-
-| [[#STEP 2 - Setting up your Build and Server Environment|STEP 2 Setup]] || [[#STEP 3.2 - Compiling with CMake|STEP 3.2 CMake]] || [[#Data Import|Data Import]] || [[#Finishing Notes|Finishing Up]] || [[#Building a Binary Distribution Package|DISTROS]] || 
-|-
-|  || [[#STEP 3.3 - Compiling the Source Code Project|STEP 3.3 Compile]] || [[#Final Checking of Database Integrity|Final Checking]] ||  ||  || 
-|-
-|  ||  || [[#Adding an Account|Add Accounts]] ||  ||  || 
-|-
-|  ||  || [[#If you have to REBUILD your Database|Rebuild DB]] ||  ||  || 
-|}
-{{-}}
-
-{| style="float: right;"
-  | __TOC__
-  |}
-= PREFACE =
+## PREFACE
 
 This guide is meant more for the intermediate programmer and/or computer power user.  It is not meant for an average computer user or gamer that just wants to connect to a server and start playing EVE.  This guide assumes basic to intermediate knowledge in the following areas.  If you find that you do not have this prerequisite knowledge, you will find it nearly impossible to follow this guide on your own and are encouraged to just either go learn about these areas or you don't build the server, setup the database and try to run your own server.  You'll just have to "find" one to connect to.  As stated in the [[#DISCLAIMER|DISCLAIMER]] above, The EVEmu Project does not host any servers nor does it encourage anyone to do so.
 
@@ -43,23 +20,20 @@ Prerequisites:
 * File systems - intermediate use of file systems and directory management on your platform of choice
 {{-}}
 
-= SUPPORTED PLATFORMS =
+## SUPPORTED PLATFORMS
 (updated 2012-05-23)
 
-'''WINDOWS:''' Windows builds are currently fully functional.  Windows XP, Vista, 7 (32 or 64 bit both work)
-
-
-'''LINUX:''' Linux builds are currently fully functional.  Recommended distros: Ubuntu, Debian, really anything.
+- WINDOWS: Windows builds are currently fully functional.  Windows XP, Vista, 7 (32 or 64 bit both work)
+- LINUX: Linux builds are currently fully functional.  Recommended distros: Ubuntu, Debian, CentOS (for stability).
 
 = STEP 1 - Getting the Client =
 * http://gork.levelbelow.net/eveexe/360229/ or http://192.228.108.100/~evemu/evemu/ or [http://eve.alasiya.net/misc/ here]
 
-# Download the '''EVE_Online_Installer_360229.exe''', '''eveonline_360229_1of2.7z''', and '''eveonline_360229_2of2.7z'''
-# Install the client using the .exe
-#[WIN] Download the [https://github.com/bluepatcher/blue_patcher/archive/master.zip blue_patcher ZIP package for Crucible]
-#[MAC] Download the [https://github.com/Reve/blue_patcher_mono/archive/master.zip blue_patcher ZIP package for Crucible]
-#[MAC] READ THE README otherwise you are doomed to fail [https://github.com/Reve/blue_patcher_mono/blob/master/README.md blue_patcher Mac Instructions]
-# Finally, follow the instructions in the README.md file to run the patcher and configure your client to connect to a server
+- Download the '''EVE_Online_Installer_360229.exe''', '''eveonline_360229_1of2.7z''', and '''eveonline_360229_2of2.7z'''
+- Install the client using the .exe
+* [WIN] Download the [https://github.com/bluepatcher/blue_patcher/archive/master.zip blue_patcher ZIP package for Crucible]
+* [MAC] Download the [https://github.com/Reve/blue_patcher_mono/archive/master.zip blue_patcher ZIP package for Crucible]
+* [MAC] READ THE README otherwise you are doomed to fail [https://github.com/Reve/blue_patcher_mono/blob/master/README.md blue_patcher Mac Instructions] Finally, follow the instructions in the README.md file to run the patcher and configure your client to connect to a server
 
 <u>'''NOTE:''' Do NOT run the Client from the icon you get after installation.  Change it to run the '''/bin/exefile.exe''' instead of the '''eve.exe'''</u>
 
